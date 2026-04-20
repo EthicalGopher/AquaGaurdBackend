@@ -33,6 +33,7 @@ func InitDB() {
 	// AutoMigrate all models
 	err = DB.AutoMigrate(
 		&user.UserModel{},
+		&user.RefreshTokenModel{},
 		&report.WaterReportModel{},
 		&report.CommentModel{},
 		&hotspot.HotspotModel{},

@@ -15,6 +15,7 @@ func SetupRoutes(app *fiber.App) {
 	// Public Routes
 	api.Post("/auth/signin", user.SignIn)
 	api.Post("/auth/signup", user.CreateUser)
+	api.Post("/auth/refresh", user.RefreshToken)
 
 	// User Routes (Protected)
 	userGroup := api.Group("/users", middleware.AuthMiddleware)
@@ -34,5 +35,5 @@ func SetupRoutes(app *fiber.App) {
 	// Hotspot Routes
 	hotspotGroup := api.Group("/hotspots")
 	hotspotGroup.Get("/", hotspot.ListHotspots)
-	hotspotGroup.Post("/", hotspot.CreateHotspot, middleware.AuthMiddleware)
+	hotspotGroup.Post("/", middleware.AuthMiddleware, hotspot.CreateHotspot)
 }

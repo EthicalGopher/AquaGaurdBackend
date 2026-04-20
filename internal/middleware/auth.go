@@ -31,6 +31,11 @@ func AuthMiddleware(c fiber.Ctx) error {
 		return c.Status(401).JSON(fiber.Map{"error": "Invalid token claims"})
 	}
 
+	// Verify token type
+	if claims["type"] != "access" {
+		return c.Status(401).JSON(fiber.Map{"error": "Only access tokens are allowed for this resource"})
+	}
+
 	// Store user_id in context for handlers
 	userID := uint64(claims["user_id"].(float64))
 	c.Locals("user_id", userID)

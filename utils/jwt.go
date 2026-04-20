@@ -16,11 +16,23 @@ func getEnv(key, fallback string) string {
 	return fallback
 }
 
-// GenerateToken creates a new JWT token for a given user ID.
-func GenerateToken(userID uint64) (string, error) {
+// GenerateAccessToken creates a new short-lived JWT token for a given user ID.
+func GenerateAccessToken(userID uint64) (string, error) {
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 		"user_id": userID,
-		"exp":     time.Now().Add(time.Hour * 72).Unix(),
+		"exp":     time.Now().Add(time.Minute * 15).Unix(), // 15 minutes
+		"type":    "access",
+	})
+
+	return token.SignedString(jwtSecret)
+}
+
+// GenerateRefreshToken creates a new long-lived JWT token for a given user ID.
+func GenerateRefreshToken(userID uint64) (string, error) {
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
+		"user_id": userID,
+		"exp":     time.Now().Add(time.Hour * 24 * 7).Unix(), // 7 days
+		"type":    "refresh",
 	})
 
 	return token.SignedString(jwtSecret)
