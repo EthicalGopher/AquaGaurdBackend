@@ -14,12 +14,17 @@ func SetupRoutes(app *fiber.App) {
 
 	// Public Routes
 	api.Post("/auth/signin", user.SignIn)
-	api.Post("/auth/signup", user.CreateUser)
+	api.Post("/auth/signup", user.SignUp)
 	api.Post("/auth/refresh", user.RefreshToken)
+	api.Post("/auth/logout", user.Logout)
+	api.Post("/auth/verify-email", user.SendVerificationCode)
+	api.Post("/auth/verify-code", user.VerifyCode)
 
 	// User Routes (Protected)
 	userGroup := api.Group("/users", middleware.AuthMiddleware)
 	userGroup.Get("/profile", user.GetProfile)
+	userGroup.Put("/profile", user.UpdateProfile)
+	userGroup.Delete("/profile", user.DeleteAccount)
 
 	// Report Routes (Protected for create/comment)
 	reportGroup := api.Group("/reports")

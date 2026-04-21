@@ -17,6 +17,7 @@ type UserModel struct {
 	AvatarURL string         `json:"avatar_url"`
 	Stats     datatypes.JSON `json:"stats"`  // Stores JSON: { total_reports, verified_reports, etc. }
 	Badges    datatypes.JSON `json:"badges"` // Stores JSON array of badges
+	IsVerified bool           `gorm:"default:false" json:"is_verified"`
 	CreatedAt time.Time      `json:"created_at"`
 	UpdatedAt time.Time      `json:"updated_at"`
 }

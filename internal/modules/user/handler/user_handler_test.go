@@ -16,7 +16,7 @@ func TestUserHandlers(t *testing.T) {
 	app := fiber.New()
 
 	// Register routes for testing
-	app.Post("/auth/signup", CreateUser)
+	app.Post("/auth/signup", SignUp)
 	app.Post("/auth/signin", SignIn)
 	app.Get("/users/profile", func(c fiber.Ctx) error {
 		// Mock middleware behavior
@@ -25,9 +25,10 @@ func TestUserHandlers(t *testing.T) {
 	})
 
 	t.Run("SignUp", func(t *testing.T) {
-		input := model.UserModel{
-			Name:  "Test User",
-			Email: "test@example.com",
+		input := map[string]string{
+			"name":     "Test User",
+			"email":    "test@example.com",
+			"password": "password",
 		}
 		body, _ := json.Marshal(input)
 		req := httptest.NewRequest("POST", "/auth/signup", bytes.NewReader(body))
